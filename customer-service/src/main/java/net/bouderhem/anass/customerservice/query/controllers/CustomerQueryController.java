@@ -25,7 +25,7 @@ public class CustomerQueryController {
 
     @GetMapping("/customers")
     public CompletableFuture<List<Customer>> all() {
-        return queryGateway.query(new GetAllCustomersQuery(),
+        return queryGateway.query(new GetAllCustomersQuery(null),
                 ResponseTypes.multipleInstancesOf(Customer.class));
     }
 

@@ -3,10 +3,10 @@ POST http://localhost:8081/commands/customers/create
 Content-Type: application/json
 
 {
-  "name": "Anass bouderhem",
-  "address": "Mohemmadia",
-  "email": "anass@gmail.com",
-  "phone": "0600000000"
+  "name": "Yassin ali",
+  "address": "Rabat",
+  "email": "yassine@gmail.com",
+  "phone": "0612345678"
 }
 
 ###
