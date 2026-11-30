@@ -37,3 +37,18 @@ POST -> CustomerCommandController -> CommandGateway -> CustomerAggregate
 ![Test ](screenshots/img_4.png)![Test ](screenshots/img_5.png)
 ![Test ](screenshots/img_6.png)![Test ](screenshots/img_7.png)
 ![Test ](screenshots/img_8.png)
+
+# Customer-Service : Query side
+
+## Flux
+CustomerCreatedEvent -> CustomerEventHandler (@EventHandler) -> MySQL (table customer)
+GET /query/customers/all -> QueryGateway -> @QueryHandler -> CustomerRepository
+
+| Endpoint | Rôle |
+|---|---|
+| GET /query/customers/all | Liste des clients |
+| GET /query/customers/byId/{id} | Un client |
+
+## Captures
+![Test](screenshots/img_9.png)
+![Table customer](screenshots/img_10.png)
