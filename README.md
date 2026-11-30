@@ -18,3 +18,6 @@ docker compose up -d
 
 ## phpMyAdmin (http://localhost:8088)
 ![phpMyAdmin bases de données](screenshots/img_1.png)
+
+#  customer-service 
+![customer-service ](screenshots/img_2.png)
