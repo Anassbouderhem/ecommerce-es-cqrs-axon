@@ -1,0 +1,8 @@
+###
+POST http://localhost:8082/commands/categories/create
+Content-Type: application/json
+
+{ "name": "Informatique", "description": "Ordinateurs et accessoires" }
+
+###
+GET http://localhost:8082/query/categories

@@ -52,3 +52,29 @@ GET /query/customers/all -> QueryGateway -> @QueryHandler -> CustomerRepository
 ## Captures
 ![Test](screenshots/img_9.png)
 ![Table customer](screenshots/img_10.png)
+
+# Inventory-Service : Category 
+
+## Flux
+POST -> CategoryCommandController -> CommandGateway -> CategoryAggregate
+-> CategoryCreatedEvent -> Axon Server (event store)
+
+CategoryCreatedEvent -> CategoryEventHandler (@EventHandler) -> MySQL (table category)
+GET /query/categories -> QueryGateway -> @QueryHandler -> CategoryRepository
+
+| Commande | Événement | Endpoint |
+|---|---|---|
+| CreateCategoryCommand | CategoryCreatedEvent | POST /commands/categories/create |
+| UpdateCategoryCommand | CategoryUpdatedEvent | PUT /commands/categories/update/{id} |
+| DeleteCategoryCommand | CategoryDeletedEvent | DELETE /commands/categories/delete/{id} |
+
+| Endpoint | Rôle |
+|---|---|
+| GET /query/categories | Liste des catégories |
+
+
+## Captures
+![Events catégorie dans Axon](screenshots/img_13.png)
+![Création d'une catégorie](screenshots/img_11.png)
+![GET categories](screenshots/img_12.png)
+![Table category](screenshots/img_14.png)
