@@ -19,5 +19,21 @@ docker compose up -d
 ## phpMyAdmin (http://localhost:8088)
 ![phpMyAdmin bases de données](screenshots/img_1.png)
 
-#  customer-service 
-![customer-service ](screenshots/img_2.png)
+# Customer-Service : Command side
+
+## Flux
+POST -> CustomerCommandController -> CommandGateway -> CustomerAggregate
+-> CustomerCreatedEvent -> Axon Server (event store)
+
+| Commande | Événement | Endpoint |
+|---|---|---|
+| CreateCustomerCommand | CustomerCreatedEvent | POST /commands/customers/create |
+| UpdateCustomerCommand | CustomerUpdatedEvent | PUT /commands/customers/update/{id} |
+| DeleteCustomerCommand | CustomerDeletedEvent | DELETE /commands/customers/delete/{id} |
+
+## Captures
+![Events dans Axon](screenshots/img_2.png)
+![Test Swagger](screenshots/img_3.png)
+![Test ](screenshots/img_4.png)![Test ](screenshots/img_5.png)
+![Test ](screenshots/img_6.png)![Test ](screenshots/img_7.png)
+![Test ](screenshots/img_8.png)

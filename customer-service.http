@@ -1,0 +1,32 @@
+###
+POST http://localhost:8081/commands/customers/create
+Content-Type: application/json
+
+{
+  "name": "Anass bouderhem",
+  "address": "Mohemmadia",
+  "email": "anass@gmail.com",
+  "phone": "0600000000"
+}
+
+###
+PUT http://localhost:8081/commands/customers/update/5d36fa06-2be0-48a1-9252-bd00d378073d
+Content-Type: application/json
+
+{
+  "name": "Anass bouderhem",
+  "address": "Mohemmadia",
+  "email": "anass@gmail.com",
+  "phone": "0611111111"
+}
+
+###
+DELETE http://localhost:8081/commands/customers/delete/5d36fa06-2be0-48a1-9252-bd00d378073d
+
+
+###
+POST http://localhost:8081/commands/customers/create
+Content-Type: application/json
+
+{ "name": "", "email": "a@mail.com" }
+
