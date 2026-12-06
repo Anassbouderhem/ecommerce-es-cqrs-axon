@@ -6,4 +6,5 @@ import lombok.Getter;
 @AllArgsConstructor
 @Getter
 public class GetAllProductsQuery {
+    private String filter;
 }

@@ -13,6 +13,8 @@ import org.springframework.web.bind.annotation.*;
 import java.util.UUID;
 import java.util.concurrent.CompletableFuture;
 
+@RestController
+@RequestMapping("/commands/products")
 public class ProductCommandController {
     private final CommandGateway commandGateway;
 

@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
 @RestController
-@RequestMapping("/query/products")
+@RequestMapping("/query")
 public class ProductQueryController {
     private final QueryGateway queryGateway;
 
@@ -23,14 +23,14 @@ public class ProductQueryController {
         this.queryGateway = queryGateway;
     }
 
-    @GetMapping
+    @GetMapping("/products")
     public CompletableFuture<List<Product>> all() {
-        return queryGateway.query(new GetAllProductsQuery(),
+        return queryGateway.query(new GetAllProductsQuery(null),
                         ResponseTypes.instanceOf(ProductListResponse.class))
-                .thenApply(ProductListResponse::getProducts);
+                .thenApply(ProductListResponse::products);
     }
 
-    @GetMapping("/{id}")
+    @GetMapping("/products/{id}")
     public CompletableFuture<Product> byId(@PathVariable String id) {
         return queryGateway.query(new GetProductByIdQuery(id),
                 ResponseTypes.instanceOf(Product.class));

@@ -6,3 +6,31 @@ Content-Type: application/json
 
 ###
 GET http://localhost:8082/query/categories
+
+###
+POST http://localhost:8082/commands/products/create
+Content-Type: application/json
+
+{ "name": "Laptop Pro", "price": 12000, "quantity": 5, "categoryId": "a16ce67e-a04c-47c5-b24e-345fc0fc9a37" }
+
+###
+PUT http://localhost:8082/commands/products/stock/baa33865-cbea-402c-90c2-8a34fa58581f?delta=-5
+
+###
+PUT http://localhost:8082/commands/products/stock/baa33865-cbea-402c-90c2-8a34fa58581f?delta=10
+
+###
+PUT http://localhost:8082/commands/products/stock/baa33865-cbea-402c-90c2-8a34fa58581f?delta=-50
+
+
+
+
+
+
+
+
+
+
+
+
+

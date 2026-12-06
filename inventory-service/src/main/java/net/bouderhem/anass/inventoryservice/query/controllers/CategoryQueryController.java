@@ -26,6 +26,6 @@ public class CategoryQueryController {
     public CompletableFuture<List<Category>> all() {
         return queryGateway.query(new GetAllCategoriesQuery(null),
                         ResponseTypes.instanceOf(CategoryListResponse.class))
-                .thenApply(CategoryListResponse::getCategories);
+                .thenApply(CategoryListResponse::categories);
     }
 }
