@@ -78,3 +78,52 @@ GET /query/categories -> QueryGateway -> @QueryHandler -> CategoryRepository
 ![Création d'une catégorie](screenshots/img_11.png)
 ![GET categories](screenshots/img_12.png)
 ![Table category](screenshots/img_14.png)
+
+
+# Inventory-Service : Product et stock (Command + Query)
+
+## Flux
+POST -> ProductCommandController -> CommandGateway -> ProductAggregate
+-> ProductCreatedEvent -> Axon Server (event store)
+
+ProductCreatedEvent -> ProductEventHandler (@EventHandler) -> MySQL (table product)
+GET /query/products -> QueryGateway -> @QueryHandler -> ProductRepository
+
+## Modèle
+
+Un produit est défini par son id, son nom, son prix, sa quantité en stock, son état et sa catégorie.
+
+| État (enum `ProductStatus`) | Signification |
+|---|---|
+| AVAILABLE | Disponible |
+| OUT_OF_STOCK | Rupture |
+| IN_PRODUCTION | Production |
+| DISCONTINUED | Abandon |
+
+## Commandes et événements
+
+| Commande | Événement | Endpoint |
+|---|---|---|
+| CreateProductCommand | ProductCreatedEvent | POST /commands/products/create |
+| UpdateProductCommand | ProductUpdatedEvent | PUT /commands/products/update/{id} |
+| ChangeProductStatusCommand | ProductStatusChangedEvent | PUT /commands/products/status/{id}?status= |
+| AdjustStockCommand | StockAdjustedEvent | PUT /commands/products/stock/{id}?delta= |
+
+| Endpoint Query | Rôle |
+|---|---|
+| GET /query/products | Liste des produits |
+| GET /query/products/{id} | Un produit |
+
+## Règles métier
+- Nom obligatoire, prix strictement positif, catégorie obligatoire.
+- Le stock ne peut jamais être négatif (« Stock insuffisant »).
+- Stock à 0 : l'état passe automatiquement à Rupture.
+- Retour du stock : l'état repasse à Disponible.
+
+## Captures
+![Création d'un produit](screenshots/img_15.png)
+![GET produits](screenshots/img_16.png)
+![Stock en rupture](screenshots/img_17.png)
+![Erreur stock insuffisant](screenshots/img_18.png)
+![Events produit dans Axon](screenshots/img_19.png)
+![Table product](screenshots/img_20.png)
