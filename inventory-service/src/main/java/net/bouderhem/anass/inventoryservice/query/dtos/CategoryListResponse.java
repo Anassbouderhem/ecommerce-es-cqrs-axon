@@ -6,7 +6,5 @@ import net.bouderhem.anass.inventoryservice.query.entities.Category;
 
 import java.util.List;
 
-@AllArgsConstructor @Getter
-public class CategoryListResponse {
-    private List<Category> categories;
-}
+public record CategoryListResponse (List<Category> categories) {}
+
